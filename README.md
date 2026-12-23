@@ -1,17 +1,16 @@
-# HX Design Studio (v0.1 Skeleton)
+# HX Design Studio
 
-Minimal, procedure-first Python skeleton (zero external dependencies):
+A lightweight Python tool for preliminary thermal-hydraulic design and comparison of three heat exchanger types: **Double Pipe**, **Shell-and-Tube**, and **Plate-and-Frame**.
 
-- `src/common.py` — SI types, energy balance, LMTD, `F` (1 shell), `U`, placeholder TAC
-- `src/double_pipe.py` — Kern Ch. 6 flow
-- `src/shell_tube.py` — Sinnott Ch. 12 flow
-- `src/plate.py` — Kakaç & Liu flow
-- `src/main.py` — runs all 3 and compares
-
-Everything that belongs to later versions (real `data/*.json` tables, digitised `jh`/`jf` curves, wall-`T` / `mu/mu_w` iteration, `CoolProp`, CEPCI costing, diagnostics, UI/export) is stripped for now and marked with `# v0.2+` comments where it plugs back in.
+## Current Version (`v0.2`)
+- Uses pure SI units internally (`°C`, `m`, `m²`, `kg/s`, `Pa`, `W`, `W/(m²·K)`, `Pa·s`) with `CoolProp` fluid property lookup and manual property fallback.
+- **Double Pipe** follows Kern Ch. 6 with verified ASME B36.10 Sch 40 pipe data, `T_w` / `μ/μ_w` iteration, laminar/transition/turbulent correlations, and annulus pressure drop with return bends.
+- **Shell-and-Tube** follows Sinnott Vol. 6 Ch. 12 using digitised `SS/TS jh & jf` curves, bundle clearance tables, and `triangular 1.25 2p` bundle constants.
+- **Plate-and-Frame** includes the Kakaç & Liu thermal-hydraulic screening flow with placeholder geometry and constants.
+- Compares feasible options across all three types using a simple placeholder TAC estimate.
 
 ## Run
 ```powershell
+pip install -r requirements.txt
 python run.py
 ```
-(`run.py` checks Python, required files, and `requirements.txt`, then runs `src/main.py`.)

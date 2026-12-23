@@ -1,7 +1,7 @@
-# v0.1 uses Python 3.11+ standard library only (no installs required).
+# v0.2 dependencies
+CoolProp
 
-# Optional for later versions (v0.2+):
-# CoolProp
+# Optional for later versions (v0.3+):
 # streamlit
 # openpyxl
 # pytest

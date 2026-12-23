@@ -1,0 +1,39 @@
+{
+  "data_status": "verified",
+  "source": "Properties_Steel_Pipe.pdf, Table B.2 (ASME B36.10-1959 / B36.19-1965), Appendix B/720-B/722. Converted with 1 in = 0.0254 m.",
+  "schedule": "40ST/40S",
+  "combinations": [
+    {
+      "label": "2x1.25",
+      "inner_od_m": 0.042164,
+      "inner_id_m": 0.035052,
+      "inner_wall_m": 0.003556,
+      "outer_od_m": 0.060325,
+      "outer_id_m": 0.052502
+    },
+    {
+      "label": "2.5x1.25",
+      "inner_od_m": 0.042164,
+      "inner_id_m": 0.035052,
+      "inner_wall_m": 0.003556,
+      "outer_od_m": 0.073025,
+      "outer_id_m": 0.062713
+    },
+    {
+      "label": "3x2",
+      "inner_od_m": 0.060325,
+      "inner_id_m": 0.052502,
+      "inner_wall_m": 0.003912,
+      "outer_od_m": 0.088900,
+      "outer_id_m": 0.077927
+    },
+    {
+      "label": "4x3",
+      "inner_od_m": 0.088900,
+      "inner_id_m": 0.077927,
+      "inner_wall_m": 0.005486,
+      "outer_od_m": 0.114300,
+      "outer_id_m": 0.102260
+    }
+  ]
+}
