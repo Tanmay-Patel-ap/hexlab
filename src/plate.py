@@ -19,7 +19,11 @@ def load_tables() -> dict:
 
 
 def is_applicable(hot: Stream, cold: Stream) -> bool:
-    return max(hot.pressure, cold.pressure) <= 2.5e6 and max(hot.t_in, cold.t_in) <= 150.0
+    return (
+        max(hot.pressure, cold.pressure) <= 2.5e6
+        and max(hot.t_in, cold.t_in) <= 150.0
+        and not (hot.particulates or cold.particulates)
+    )
 
 
 def evaluate(

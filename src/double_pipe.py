@@ -149,10 +149,11 @@ def evaluate(
 
 def design(hot: Stream, cold: Stream) -> Result | None:
     pipes = load_pipes()
+    # Standard market hairpin lengths: 12 ft (3.66 m), 16 ft (4.88 m), 20 ft (6.10 m)
     candidates = [
         evaluate(hot, cold, pipe, length, n_s, n_p)
         for pipe in pipes
-        for length in (3.0, 4.5, 6.0)
+        for length in (3.66, 4.88, 6.10)
         for n_s in (2, 4, 6, 8, 10)
         for n_p in (1, 2)
     ]

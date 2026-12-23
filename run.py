@@ -17,6 +17,7 @@ REQUIRED_FILES = [
     SRC / "double_pipe.py",
     SRC / "shell_tube.py",
     SRC / "plate.py",
+    SRC / "advisor.py",
     SRC / "main.py",
 ]
 

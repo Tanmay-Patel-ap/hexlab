@@ -1,10 +1,8 @@
-"""Run all three exchangers on a sample water-water duty."""
+"""Run fluid allocation, screening, sizing, and comparison across all three exchanger types."""
 
 from __future__ import annotations
 
-import double_pipe
-import plate
-import shell_tube
+import advisor
 from common import Fluid, Stream
 
 
@@ -24,25 +22,20 @@ def demo_streams() -> tuple[Stream, Stream]:
 
 def main() -> None:
     hot, cold = demo_streams()
-    print("HX Design Studio v0.3 (DP + S&T + Plate verified tables; placeholder TAC)")
-    print("-" * 72)
-    print(f"{'Type':<13} {'Area m2':<9} {'U W/m2K':<9} {'TAC $/yr':<10} {'Config'}")
-    print("-" * 72)
+    rows, alloc_reasons, summary = advisor.compare(hot, cold)
 
-    results = []
-    for mod in (double_pipe, shell_tube, plate):
-        res = mod.design(hot, cold)
-        name = mod.__name__
+    print("HX Design Studio v0.4 (standard market sizes + selection advisor; placeholder TAC)")
+    print("Fluid allocation (Sinnott 12.7.1): " + "; ".join(alloc_reasons))
+    print("-" * 92)
+    print(f"{'Type':<13} {'Appl':<6} {'Area m2':<9} {'U W/m2K':<9} {'TAC $/yr':<10} {'Config / Notes'}")
+    print("-" * 92)
+    for name, ok, reasons, res in rows:
         if res is None:
-            print(f"{name:<13} {'-':<9} {'-':<9} {'-':<10} no feasible match")
+            print(f"{name:<13} {str(ok):<6} {'-':<9} {'-':<9} {'-':<10} {reasons[0]}")
         else:
-            results.append(res)
-            print(f"{res.hx_type:<13} {res.area_m2:<9.2f} {res.u_w_m2k:<9.1f} {res.tac_usd_yr:<10,.0f} {res.config}")
-
-    print("-" * 72)
-    if results:
-        win = min(results, key=lambda r: r.tac_usd_yr)
-        print(f"Lowest TAC (placeholder): {win.hx_type} (${win.tac_usd_yr:,.0f}/yr)")
+            print(f"{name:<13} {str(ok):<6} {res.area_m2:<9.2f} {res.u_w_m2k:<9.1f} {res.tac_usd_yr:<10,.0f} {res.config}")
+    print("-" * 92)
+    print(summary)
 
 
 if __name__ == "__main__":

@@ -24,6 +24,9 @@ class Stream:
     fouling: float = 0.0            # m2.K/W
     pressure: float = 1e5           # Pa
     coolprop_name: str | None = None
+    corrosive: bool = False
+    dirty: bool = False
+    particulates: bool = False
 
 
 @dataclass(frozen=True)
