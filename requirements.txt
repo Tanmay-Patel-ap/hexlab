@@ -1,0 +1,9 @@
+# v0.1 uses Python 3.11+ standard library only (no installs required).
+
+# Optional for later versions (v0.2+):
+# CoolProp
+# streamlit
+# openpyxl
+# pytest
+# ruff
+# mypy
