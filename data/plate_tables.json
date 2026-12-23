@@ -1,0 +1,27 @@
+{
+  "data_status": "verified_from_book",
+  "source": "Kakac & Liu, Heat Exchangers (2nd Ed.), Ch. 10, Example 10.1 (pp. 396-404). Additional chevron angles pending.",
+  "chevron": {
+    "45": {
+      "C_h": 0.300,
+      "n": 0.663,
+      "K_p": 1.441,
+      "m": 0.206,
+      "mu_exp": 0.17
+    }
+  },
+  "plates": [
+    {
+      "model": "KL-Ex10.1-SS304",
+      "chevron_deg": 45,
+      "w_m": 0.63,
+      "l_m": 1.55,
+      "port_d_m": 0.20,
+      "gap_m": 0.0030,
+      "thickness_m": 0.0006,
+      "phi": 1.255,
+      "area_m2": 1.06796,
+      "k_wall": 17.5
+    }
+  ]
+}

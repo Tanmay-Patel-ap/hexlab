@@ -24,7 +24,7 @@ def demo_streams() -> tuple[Stream, Stream]:
 
 def main() -> None:
     hot, cold = demo_streams()
-    print("HX Design Studio (real DP + S&T workbook tables; plate/cost placeholders)")
+    print("HX Design Studio v0.3 (DP + S&T + Plate verified tables; placeholder TAC)")
     print("-" * 72)
     print(f"{'Type':<13} {'Area m2':<9} {'U W/m2K':<9} {'TAC $/yr':<10} {'Config'}")
     print("-" * 72)

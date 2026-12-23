@@ -11,6 +11,7 @@ SRC = ROOT / "src"
 REQUIRED_FILES = [
     ROOT / "data" / "pipes_double_pipe.json",
     ROOT / "data" / "shell_tube_tables.json",
+    ROOT / "data" / "plate_tables.json",
     SRC / "common.py",
     SRC / "properties.py",
     SRC / "double_pipe.py",
