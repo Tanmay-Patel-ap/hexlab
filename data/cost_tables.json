@@ -1,0 +1,39 @@
+{
+  "data_status": "verified_from_book",
+  "source": "Towler & Sinnott, Chemical Engineering Design (2008), Table 6.6 (pp. 320-321) & Ex. 6.2 (p. 323). USGC basis, Jan 2006 (CEPCI = 478.6). Accuracy ~ +/-30%.",
+  "cepci_base": 478.6,
+  "cepci_current": 478.6,
+  "escalation": {
+    "active": "ppi_hx",
+    "ppi_hx": {
+      "series": "PCU3324103324101",
+      "base_date": "2006-01-01",
+      "base": 275.0,
+      "current_date": "2026-11-01",
+      "current": 642.068,
+      "source": "U.S. BLS PPI via FRED (PCU3324103324101: Fabricated Heat Exchangers & Steam Condensers, excl. nuclear)"
+    },
+    "ppi_machinery": {
+      "series": "WPU11",
+      "base_date": "2006-01-01",
+      "base": 124.0,
+      "current_date": "2026-11-01",
+      "current": 208.59,
+      "source": "U.S. BLS PPI via FRED (WPU11: Machinery & Equipment)"
+    }
+  },
+  "hand_install_factor": 3.5,
+  "exchangers": {
+    "double_pipe":   {"a": 500.0,   "b": 1100.0, "n": 1.0, "s_min": 1.0,  "s_max": 80.0,   "material": "CS"},
+    "u_tube":        {"a": 10000.0, "b": 88.0,   "n": 1.0, "s_min": 10.0, "s_max": 1000.0, "material": "CS"},
+    "floating_head": {"a": 11000.0, "b": 115.0,  "n": 1.0, "s_min": 10.0, "s_max": 1000.0, "material": "CS"},
+    "plate":         {"a": 1100.0,  "b": 850.0,  "n": 0.4, "s_min": 1.0,  "s_max": 180.0,  "material": "304SS"}
+  },
+  "economics": {
+    "interest_rate": 0.12,
+    "life_years": 10,
+    "hours_per_year": 8000.0,
+    "pump_efficiency": 0.70,
+    "electricity_usd_kwh": 0.10
+  }
+}
